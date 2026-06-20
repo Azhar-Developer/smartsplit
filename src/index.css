@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #006767;
+  --color-primary-container: #008282;
+  --color-on-primary-container: #f3fffe;
+  
+  --color-secondary: #50606f;
+  --color-secondary-container: #d1e1f4;
+  --color-on-secondary-container: #556474;
+
+  --color-tertiary: #006b20;
+  --color-tertiary-container: #228633;
+  --color-on-tertiary-container: #f7fff1;
+  
+  --color-surface-container: #eaefee;
+  --color-surface-container-low: #f0f4f4;
+  --color-surface-container-high: #e4e9e8;
+  --color-surface-container-highest: #dfe3e3;
+  --color-surface-container-lowest: #ffffff;
+
+  --color-background: #f6faf9;
+  --color-on-surface: #171d1c;
+  --color-on-surface-variant: #3d4949;
+  --color-outline-variant: #bcc9c8;
+  
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-sans;
+  }
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-xl border border-white/30;
+}
+
+.ai-border {
+  position: relative;
+  background: #ffffff;
+  border-radius: 1rem;
+}
+
+.ai-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, #008282, #7adc7d);
+  border-radius: 1.1rem;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.ai-glow {
+  @apply shadow-[0_0_20px_rgba(0,103,103,0.1)] border border-primary/20;
+}
